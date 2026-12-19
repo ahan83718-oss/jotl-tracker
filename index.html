@@ -9,7 +9,10 @@
     --bg: #f5f1ea; --card: #fffdf9; --ink: #2a2522; --muted: #7a6f66;
     --line: #e3dbd0; --accent: #8a5a2b; --warn: #b42318; --ok: #2f7d4f;
   }
-  * { box-sizing: border-box; }
+  /* manipulation：關掉雙擊放大（連點 +1 會誤觸），仍保留雙指縮放 */
+  * { box-sizing: border-box; touch-action: manipulation; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  button { -webkit-user-select: none; user-select: none; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     font-size: 15px; line-height: 1.45; }
@@ -24,10 +27,11 @@
   main { max-width: 1200px; margin: 0 auto; padding: 16px; }
   .add { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--card);
     border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 16px; }
-  .add input, .add select { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  /* 輸入框字級要 16px 以上，否則 iPhone 點進去會自動放大 */
+  .add input, .add select { font: inherit; font-size: 16px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
   .add input { flex: 1 1 160px; }
   .add .primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
   .empty { color: var(--muted); text-align: center; padding: 40px 0; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
     border-top: 6px solid var(--cls); }
@@ -72,7 +76,7 @@
   .perks li + li { border-top: 1px dotted var(--line); }
   .perks .boxes { display: flex; gap: 3px; flex: none; padding-top: 1px; }
   .perks .txt { font-size: 14px; }
-  textarea { width: 100%; min-height: 54px; font: inherit; font-size: 14px; border: 1px solid var(--line);
+  textarea { width: 100%; min-height: 54px; font: inherit; font-size: 16px; border: 1px solid var(--line);
     border-radius: 8px; padding: 6px 8px; resize: vertical; background: #fff; }
   footer { max-width: 1200px; margin: 0 auto; padding: 8px 16px 32px; color: var(--muted); font-size: 12px; }
   .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #2a2522; color: #fff;
